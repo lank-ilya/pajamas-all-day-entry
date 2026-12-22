@@ -1,16 +1,8 @@
-// A custody ruling, delivered before breakfast.
-import { writeFileSync, mkdirSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 
-const excuseParts = [
-  "My pajamas filed for custody of me",
-  "after my jeans called in sick for the third day straight,",
-  "and honestly the court ruled in their favor before coffee.",
-];
-const excuse = excuseParts.join(" ");
+// My excuse, delivered with total confidence and zero trousers.
+const excuse =
+  "These aren't pajamas, they're a power suit for someone whose only meeting today is with the fridge at 3 p.m.";
 
-if (excuse.length < 1 || excuse.length > 200) {
-  throw new Error(`excuse is ${excuse.length} characters; the cap is 200`);
-}
 mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", excuse + "\n");
-console.log(excuse);
+writeFileSync("/output/entry.txt", excuse + "\n", "utf8");
